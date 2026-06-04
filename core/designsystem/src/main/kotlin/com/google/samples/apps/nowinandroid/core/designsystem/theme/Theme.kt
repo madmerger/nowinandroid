@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 
 /**
  * Light default theme color scheme
@@ -181,30 +182,240 @@ val LightAndroidBackgroundTheme = BackgroundTheme(color = DarkGreenGray95)
 val DarkAndroidBackgroundTheme = BackgroundTheme(color = Color.Black)
 
 /**
+ * Light Ocean theme color scheme
+ */
+@VisibleForTesting
+val LightOceanColorScheme = lightColorScheme(
+    primary = Cyan40,
+    onPrimary = Color.White,
+    primaryContainer = Cyan90,
+    onPrimaryContainer = Cyan10,
+    secondary = DeepBlue40,
+    onSecondary = Color.White,
+    secondaryContainer = DeepBlue90,
+    onSecondaryContainer = DeepBlue10,
+    tertiary = Teal40,
+    onTertiary = Color.White,
+    tertiaryContainer = Teal90,
+    onTertiaryContainer = Teal10,
+    error = Red40,
+    onError = Color.White,
+    errorContainer = Red90,
+    onErrorContainer = Red10,
+    background = CyanGray99,
+    onBackground = CyanGray10,
+    surface = CyanGray99,
+    onSurface = CyanGray10,
+    surfaceVariant = CyanGray90,
+    onSurfaceVariant = CyanGray30,
+    inverseSurface = CyanGray20,
+    inverseOnSurface = CyanGray95,
+    outline = CyanGray50,
+)
+
+/**
+ * Dark Ocean theme color scheme
+ */
+@VisibleForTesting
+val DarkOceanColorScheme = darkColorScheme(
+    primary = Cyan80,
+    onPrimary = Cyan20,
+    primaryContainer = Cyan30,
+    onPrimaryContainer = Cyan90,
+    secondary = DeepBlue80,
+    onSecondary = DeepBlue20,
+    secondaryContainer = DeepBlue30,
+    onSecondaryContainer = DeepBlue90,
+    tertiary = Teal80,
+    onTertiary = Teal20,
+    tertiaryContainer = Teal30,
+    onTertiaryContainer = Teal90,
+    error = Red80,
+    onError = Red20,
+    errorContainer = Red30,
+    onErrorContainer = Red90,
+    background = CyanGray10,
+    onBackground = CyanGray90,
+    surface = CyanGray10,
+    onSurface = CyanGray90,
+    surfaceVariant = CyanGray30,
+    onSurfaceVariant = CyanGray80,
+    inverseSurface = CyanGray90,
+    inverseOnSurface = CyanGray10,
+    outline = CyanGray60,
+)
+
+val LightOceanGradientColors = GradientColors(container = CyanGray95)
+val DarkOceanGradientColors = GradientColors(container = Color.Black)
+val LightOceanBackgroundTheme = BackgroundTheme(color = CyanGray95)
+val DarkOceanBackgroundTheme = BackgroundTheme(color = Color.Black)
+
+/**
+ * Light Sunset theme color scheme
+ */
+@VisibleForTesting
+val LightSunsetColorScheme = lightColorScheme(
+    primary = DeepOrange40,
+    onPrimary = Color.White,
+    primaryContainer = DeepOrange90,
+    onPrimaryContainer = DeepOrange10,
+    secondary = Amber40,
+    onSecondary = Color.White,
+    secondaryContainer = Amber90,
+    onSecondaryContainer = Amber10,
+    tertiary = Orange40,
+    onTertiary = Color.White,
+    tertiaryContainer = Orange90,
+    onTertiaryContainer = Orange10,
+    error = Red40,
+    onError = Color.White,
+    errorContainer = Red90,
+    onErrorContainer = Red10,
+    background = WarmGray99,
+    onBackground = WarmGray10,
+    surface = WarmGray99,
+    onSurface = WarmGray10,
+    surfaceVariant = WarmGray90,
+    onSurfaceVariant = WarmGray30,
+    inverseSurface = WarmGray20,
+    inverseOnSurface = WarmGray95,
+    outline = WarmGray50,
+)
+
+/**
+ * Dark Sunset theme color scheme
+ */
+@VisibleForTesting
+val DarkSunsetColorScheme = darkColorScheme(
+    primary = DeepOrange80,
+    onPrimary = DeepOrange20,
+    primaryContainer = DeepOrange30,
+    onPrimaryContainer = DeepOrange90,
+    secondary = Amber80,
+    onSecondary = Amber20,
+    secondaryContainer = Amber30,
+    onSecondaryContainer = Amber90,
+    tertiary = Orange80,
+    onTertiary = Orange20,
+    tertiaryContainer = Orange30,
+    onTertiaryContainer = Orange90,
+    error = Red80,
+    onError = Red20,
+    errorContainer = Red30,
+    onErrorContainer = Red90,
+    background = WarmGray10,
+    onBackground = WarmGray90,
+    surface = WarmGray10,
+    onSurface = WarmGray90,
+    surfaceVariant = WarmGray30,
+    onSurfaceVariant = WarmGray80,
+    inverseSurface = WarmGray90,
+    inverseOnSurface = WarmGray10,
+    outline = WarmGray60,
+)
+
+val LightSunsetGradientColors = GradientColors(container = WarmGray95)
+val DarkSunsetGradientColors = GradientColors(container = Color.Black)
+val LightSunsetBackgroundTheme = BackgroundTheme(color = WarmGray95)
+val DarkSunsetBackgroundTheme = BackgroundTheme(color = Color.Black)
+
+/**
+ * Light Monochrome theme color scheme
+ */
+@VisibleForTesting
+val LightMonochromeColorScheme = lightColorScheme(
+    primary = Gray40,
+    onPrimary = Color.White,
+    primaryContainer = Gray90,
+    onPrimaryContainer = Gray10,
+    secondary = CoolGray40,
+    onSecondary = Color.White,
+    secondaryContainer = CoolGray90,
+    onSecondaryContainer = CoolGray10,
+    tertiary = CoolGray40,
+    onTertiary = Color.White,
+    tertiaryContainer = CoolGray90,
+    onTertiaryContainer = CoolGray10,
+    error = Red40,
+    onError = Color.White,
+    errorContainer = Red90,
+    onErrorContainer = Red10,
+    background = CoolGray99,
+    onBackground = CoolGray10,
+    surface = CoolGray99,
+    onSurface = CoolGray10,
+    surfaceVariant = CoolGray90,
+    onSurfaceVariant = CoolGray30,
+    inverseSurface = CoolGray20,
+    inverseOnSurface = CoolGray95,
+    outline = CoolGray50,
+)
+
+/**
+ * Dark Monochrome theme color scheme
+ */
+@VisibleForTesting
+val DarkMonochromeColorScheme = darkColorScheme(
+    primary = Gray80,
+    onPrimary = Gray20,
+    primaryContainer = Gray30,
+    onPrimaryContainer = Gray90,
+    secondary = CoolGray80,
+    onSecondary = CoolGray20,
+    secondaryContainer = CoolGray30,
+    onSecondaryContainer = CoolGray90,
+    tertiary = CoolGray80,
+    onTertiary = CoolGray20,
+    tertiaryContainer = CoolGray30,
+    onTertiaryContainer = CoolGray90,
+    error = Red80,
+    onError = Red20,
+    errorContainer = Red30,
+    onErrorContainer = Red90,
+    background = CoolGray10,
+    onBackground = CoolGray90,
+    surface = CoolGray10,
+    onSurface = CoolGray90,
+    surfaceVariant = CoolGray30,
+    onSurfaceVariant = CoolGray80,
+    inverseSurface = CoolGray90,
+    inverseOnSurface = CoolGray10,
+    outline = CoolGray60,
+)
+
+val LightMonochromeGradientColors = GradientColors(container = CoolGray95)
+val DarkMonochromeGradientColors = GradientColors(container = Color.Black)
+val LightMonochromeBackgroundTheme = BackgroundTheme(color = CoolGray95)
+val DarkMonochromeBackgroundTheme = BackgroundTheme(color = Color.Black)
+
+/**
  * Now in Android theme.
  *
  * @param darkTheme Whether the theme should use a dark color scheme (follows system by default).
- * @param androidTheme Whether the theme should use the Android theme color scheme instead of the
- *        default theme.
+ * @param themeBrand The theme brand to use. Dynamic Color is only available for [ThemeBrand.DEFAULT].
  * @param disableDynamicTheming If `true`, disables the use of dynamic theming, even when it is
- *        supported. This parameter has no effect if [androidTheme] is `true`.
+ *        supported. This parameter has no effect if [themeBrand] is not [ThemeBrand.DEFAULT].
  */
 @Composable
 fun NiaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    androidTheme: Boolean = false,
+    themeBrand: ThemeBrand = ThemeBrand.DEFAULT,
     disableDynamicTheming: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     // Color scheme
-    val colorScheme = when {
-        androidTheme -> if (darkTheme) DarkAndroidColorScheme else LightAndroidColorScheme
-        !disableDynamicTheming && supportsDynamicTheming() -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    val colorScheme = when (themeBrand) {
+        ThemeBrand.ANDROID -> if (darkTheme) DarkAndroidColorScheme else LightAndroidColorScheme
+        ThemeBrand.OCEAN -> if (darkTheme) DarkOceanColorScheme else LightOceanColorScheme
+        ThemeBrand.SUNSET -> if (darkTheme) DarkSunsetColorScheme else LightSunsetColorScheme
+        ThemeBrand.MONOCHROME -> if (darkTheme) DarkMonochromeColorScheme else LightMonochromeColorScheme
+        ThemeBrand.DEFAULT -> when {
+            !disableDynamicTheming && supportsDynamicTheming() -> {
+                val context = LocalContext.current
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
+            else -> if (darkTheme) DarkDefaultColorScheme else LightDefaultColorScheme
         }
-
-        else -> if (darkTheme) DarkDefaultColorScheme else LightDefaultColorScheme
     }
     // Gradient colors
     val emptyGradientColors = GradientColors(container = colorScheme.surfaceColorAtElevation(2.dp))
@@ -213,23 +424,33 @@ fun NiaTheme(
         bottom = colorScheme.primaryContainer,
         container = colorScheme.surface,
     )
-    val gradientColors = when {
-        androidTheme -> if (darkTheme) DarkAndroidGradientColors else LightAndroidGradientColors
-        !disableDynamicTheming && supportsDynamicTheming() -> emptyGradientColors
-        else -> defaultGradientColors
+    val gradientColors = when (themeBrand) {
+        ThemeBrand.ANDROID -> if (darkTheme) DarkAndroidGradientColors else LightAndroidGradientColors
+        ThemeBrand.OCEAN -> if (darkTheme) DarkOceanGradientColors else LightOceanGradientColors
+        ThemeBrand.SUNSET -> if (darkTheme) DarkSunsetGradientColors else LightSunsetGradientColors
+        ThemeBrand.MONOCHROME -> if (darkTheme) DarkMonochromeGradientColors else LightMonochromeGradientColors
+        ThemeBrand.DEFAULT -> when {
+            !disableDynamicTheming && supportsDynamicTheming() -> emptyGradientColors
+            else -> defaultGradientColors
+        }
     }
     // Background theme
     val defaultBackgroundTheme = BackgroundTheme(
         color = colorScheme.surface,
         tonalElevation = 2.dp,
     )
-    val backgroundTheme = when {
-        androidTheme -> if (darkTheme) DarkAndroidBackgroundTheme else LightAndroidBackgroundTheme
-        else -> defaultBackgroundTheme
+    val backgroundTheme = when (themeBrand) {
+        ThemeBrand.ANDROID -> if (darkTheme) DarkAndroidBackgroundTheme else LightAndroidBackgroundTheme
+        ThemeBrand.OCEAN -> if (darkTheme) DarkOceanBackgroundTheme else LightOceanBackgroundTheme
+        ThemeBrand.SUNSET -> if (darkTheme) DarkSunsetBackgroundTheme else LightSunsetBackgroundTheme
+        ThemeBrand.MONOCHROME -> if (darkTheme) DarkMonochromeBackgroundTheme else LightMonochromeBackgroundTheme
+        ThemeBrand.DEFAULT -> defaultBackgroundTheme
     }
-    val tintTheme = when {
-        androidTheme -> TintTheme()
-        !disableDynamicTheming && supportsDynamicTheming() -> TintTheme(colorScheme.primary)
+    val tintTheme = when (themeBrand) {
+        ThemeBrand.DEFAULT -> when {
+            !disableDynamicTheming && supportsDynamicTheming() -> TintTheme(colorScheme.primary)
+            else -> TintTheme()
+        }
         else -> TintTheme()
     }
     // Composition locals

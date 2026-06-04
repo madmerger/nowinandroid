@@ -47,6 +47,7 @@ import com.google.android.apps.common.testing.accessibility.framework.Accessibil
 import com.google.android.apps.common.testing.accessibility.framework.integrations.espresso.AccessibilityViewCheckException
 import com.google.android.apps.common.testing.accessibility.framework.utils.contrast.BitmapImage
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers
 import org.robolectric.RuntimeEnvironment
@@ -163,28 +164,32 @@ fun <A : ComponentActivity> AndroidComposeTestRule<ActivityScenarioRule<A>, A>.c
 ) {
     val darkModeValues = if (shouldCompareDarkMode) listOf(true, false) else listOf(false)
     val dynamicThemingValues = if (shouldCompareDynamicColor) listOf(true, false) else listOf(false)
-    val androidThemeValues = if (shouldCompareAndroidTheme) listOf(true, false) else listOf(false)
+    val themeBrandValues = if (shouldCompareAndroidTheme) {
+        listOf(ThemeBrand.DEFAULT, ThemeBrand.ANDROID)
+    } else {
+        listOf(ThemeBrand.DEFAULT)
+    }
 
     var darkMode by mutableStateOf(true)
     var dynamicTheming by mutableStateOf(false)
-    var androidTheme by mutableStateOf(false)
+    var themeBrand by mutableStateOf(ThemeBrand.DEFAULT)
 
     this.setContent {
         CompositionLocalProvider(
             LocalInspectionMode provides true,
         ) {
             NiaTheme(
-                androidTheme = androidTheme,
+                themeBrand = themeBrand,
                 darkTheme = darkMode,
                 disableDynamicTheming = !dynamicTheming,
             ) {
                 // Keying is necessary in some cases (e.g. animations)
-                key(androidTheme, darkMode, dynamicTheming) {
+                key(themeBrand, darkMode, dynamicTheming) {
                     val description = generateDescription(
                         shouldCompareDarkMode,
                         darkMode,
                         shouldCompareAndroidTheme,
-                        androidTheme,
+                        themeBrand != ThemeBrand.DEFAULT,
                         shouldCompareDynamicColor,
                         dynamicTheming,
                     )
@@ -199,13 +204,13 @@ fun <A : ComponentActivity> AndroidComposeTestRule<ActivityScenarioRule<A>, A>.c
         darkMode = isDarkMode
         val darkModeDesc = if (isDarkMode) "dark" else "light"
 
-        androidThemeValues.forEach { isAndroidTheme ->
-            androidTheme = isAndroidTheme
-            val androidThemeDesc = if (isAndroidTheme) "androidTheme" else "defaultTheme"
+        themeBrandValues.forEach { brand ->
+            themeBrand = brand
+            val androidThemeDesc = if (brand != ThemeBrand.DEFAULT) "androidTheme" else "defaultTheme"
 
             dynamicThemingValues.forEach dynamicTheme@{ isDynamicTheming ->
-                // Skip tests with both Android Theme and Dynamic color as they're incompatible.
-                if (isAndroidTheme && isDynamicTheming) return@dynamicTheme
+                // Skip tests with non-default themes and Dynamic color as they're incompatible.
+                if (brand != ThemeBrand.DEFAULT && isDynamicTheming) return@dynamicTheme
 
                 dynamicTheming = isDynamicTheming
                 val dynamicThemingDesc = if (isDynamicTheming) "dynamic" else "notDynamic"

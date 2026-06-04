@@ -73,6 +73,9 @@ class SettingsDialogTest {
         // Check that all the possible settings are displayed.
         composeTestRule.onNodeWithText(getString(R.string.feature_settings_impl_brand_default)).assertExists()
         composeTestRule.onNodeWithText(getString(R.string.feature_settings_impl_brand_android)).assertExists()
+        composeTestRule.onNodeWithText(getString(R.string.feature_settings_impl_brand_ocean)).assertExists()
+        composeTestRule.onNodeWithText(getString(R.string.feature_settings_impl_brand_sunset)).assertExists()
+        composeTestRule.onNodeWithText(getString(R.string.feature_settings_impl_brand_monochrome)).assertExists()
         composeTestRule.onNodeWithText(
             getString(R.string.feature_settings_impl_dark_mode_config_system_default),
         ).assertExists()

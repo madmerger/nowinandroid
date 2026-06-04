@@ -40,6 +40,7 @@ import com.google.samples.apps.nowinandroid.core.data.repository.UserNewsResourc
 import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 import com.google.samples.apps.nowinandroid.core.ui.LocalTimeZone
 import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
@@ -84,7 +85,7 @@ class MainActivity : ComponentActivity() {
         var themeSettings by mutableStateOf(
             ThemeSettings(
                 darkTheme = resources.configuration.isSystemInDarkTheme,
-                androidTheme = Loading.shouldUseAndroidTheme,
+                themeBrand = Loading.themeBrand,
                 disableDynamicTheming = Loading.shouldDisableDynamicTheming,
             ),
         )
@@ -98,7 +99,7 @@ class MainActivity : ComponentActivity() {
                 ) { systemDark, uiState ->
                     ThemeSettings(
                         darkTheme = uiState.shouldUseDarkTheme(systemDark),
-                        androidTheme = uiState.shouldUseAndroidTheme,
+                        themeBrand = uiState.themeBrand,
                         disableDynamicTheming = uiState.shouldDisableDynamicTheming,
                     )
                 }
@@ -147,7 +148,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 NiaTheme(
                     darkTheme = themeSettings.darkTheme,
-                    androidTheme = themeSettings.androidTheme,
+                    themeBrand = themeSettings.themeBrand,
                     disableDynamicTheming = themeSettings.disableDynamicTheming,
                 ) {
                     NiaApp(appState)
@@ -185,6 +186,6 @@ private val darkScrim = android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)
  */
 data class ThemeSettings(
     val darkTheme: Boolean,
-    val androidTheme: Boolean,
+    val themeBrand: ThemeBrand,
     val disableDynamicTheming: Boolean,
 )

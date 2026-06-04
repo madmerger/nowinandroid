@@ -32,16 +32,35 @@ import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkAndroidB
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkAndroidColorScheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkAndroidGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkDefaultColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkMonochromeBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkMonochromeColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkMonochromeGradientColors
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkOceanBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkOceanColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkOceanGradientColors
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkSunsetBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkSunsetColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.DarkSunsetGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.GradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightAndroidBackgroundTheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightAndroidColorScheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightAndroidGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightDefaultColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightMonochromeBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightMonochromeColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightMonochromeGradientColors
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightOceanBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightOceanColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightOceanGradientColors
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightSunsetBackgroundTheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightSunsetColorScheme
+import com.google.samples.apps.nowinandroid.core.designsystem.theme.LightSunsetGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LocalBackgroundTheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LocalGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LocalTintTheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.TintTheme
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,7 +69,7 @@ import kotlin.test.assertEquals
 
 /**
  * Tests [NiaTheme] using different combinations of the theme mode parameters:
- * darkTheme, disableDynamicTheming, and androidTheme.
+ * darkTheme, disableDynamicTheming, and themeBrand.
  *
  * It verifies that the various composition locals — [MaterialTheme], [LocalGradientColors] and
  * [LocalBackgroundTheme] — have the expected values for a given theme mode, as specified by the
@@ -68,7 +87,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = false,
                 disableDynamicTheming = true,
-                androidTheme = false,
+                themeBrand = ThemeBrand.DEFAULT,
             ) {
                 val colorScheme = LightDefaultColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -88,7 +107,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = true,
                 disableDynamicTheming = true,
-                androidTheme = false,
+                themeBrand = ThemeBrand.DEFAULT,
             ) {
                 val colorScheme = DarkDefaultColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -108,7 +127,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = false,
                 disableDynamicTheming = false,
-                androidTheme = false,
+                themeBrand = ThemeBrand.DEFAULT,
             ) {
                 val colorScheme = dynamicLightColorSchemeWithFallback()
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -128,7 +147,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = true,
                 disableDynamicTheming = false,
-                androidTheme = false,
+                themeBrand = ThemeBrand.DEFAULT,
             ) {
                 val colorScheme = dynamicDarkColorSchemeWithFallback()
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -148,7 +167,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = false,
                 disableDynamicTheming = true,
-                androidTheme = true,
+                themeBrand = ThemeBrand.ANDROID,
             ) {
                 val colorScheme = LightAndroidColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -168,7 +187,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = true,
                 disableDynamicTheming = true,
-                androidTheme = true,
+                themeBrand = ThemeBrand.ANDROID,
             ) {
                 val colorScheme = DarkAndroidColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -188,7 +207,7 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = false,
                 disableDynamicTheming = false,
-                androidTheme = true,
+                themeBrand = ThemeBrand.ANDROID,
             ) {
                 val colorScheme = LightAndroidColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
@@ -208,13 +227,133 @@ class ThemeTest {
             NiaTheme(
                 darkTheme = true,
                 disableDynamicTheming = false,
-                androidTheme = true,
+                themeBrand = ThemeBrand.ANDROID,
             ) {
                 val colorScheme = DarkAndroidColorScheme
                 assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
                 val gradientColors = DarkAndroidGradientColors
                 assertEquals(gradientColors, LocalGradientColors.current)
                 val backgroundTheme = DarkAndroidBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeFalse_oceanTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = false,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.OCEAN,
+            ) {
+                val colorScheme = LightOceanColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = LightOceanGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = LightOceanBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeTrue_oceanTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = true,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.OCEAN,
+            ) {
+                val colorScheme = DarkOceanColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = DarkOceanGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = DarkOceanBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeFalse_sunsetTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = false,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.SUNSET,
+            ) {
+                val colorScheme = LightSunsetColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = LightSunsetGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = LightSunsetBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeTrue_sunsetTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = true,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.SUNSET,
+            ) {
+                val colorScheme = DarkSunsetColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = DarkSunsetGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = DarkSunsetBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeFalse_monochromeTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = false,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.MONOCHROME,
+            ) {
+                val colorScheme = LightMonochromeColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = LightMonochromeGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = LightMonochromeBackgroundTheme
+                assertEquals(backgroundTheme, LocalBackgroundTheme.current)
+                val tintTheme = defaultTintTheme()
+                assertEquals(tintTheme, LocalTintTheme.current)
+            }
+        }
+    }
+
+    @Test
+    fun darkThemeTrue_monochromeTheme() {
+        composeTestRule.setContent {
+            NiaTheme(
+                darkTheme = true,
+                disableDynamicTheming = true,
+                themeBrand = ThemeBrand.MONOCHROME,
+            ) {
+                val colorScheme = DarkMonochromeColorScheme
+                assertColorSchemesEqual(colorScheme, MaterialTheme.colorScheme)
+                val gradientColors = DarkMonochromeGradientColors
+                assertEquals(gradientColors, LocalGradientColors.current)
+                val backgroundTheme = DarkMonochromeBackgroundTheme
                 assertEquals(backgroundTheme, LocalBackgroundTheme.current)
                 val tintTheme = defaultTintTheme()
                 assertEquals(tintTheme, LocalTintTheme.current)

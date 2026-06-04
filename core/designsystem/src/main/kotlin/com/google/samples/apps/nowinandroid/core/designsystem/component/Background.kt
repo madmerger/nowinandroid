@@ -38,6 +38,7 @@ import com.google.samples.apps.nowinandroid.core.designsystem.theme.GradientColo
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LocalBackgroundTheme
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.LocalGradientColors
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 import kotlin.math.tan
 
 /**
@@ -166,7 +167,7 @@ fun BackgroundDynamic() {
 @ThemePreviews
 @Composable
 fun BackgroundAndroid() {
-    NiaTheme(androidTheme = true) {
+    NiaTheme(themeBrand = ThemeBrand.ANDROID) {
         NiaBackground(Modifier.size(100.dp), content = {})
     }
 }
@@ -190,7 +191,7 @@ fun GradientBackgroundDynamic() {
 @ThemePreviews
 @Composable
 fun GradientBackgroundAndroid() {
-    NiaTheme(androidTheme = true) {
+    NiaTheme(themeBrand = ThemeBrand.ANDROID) {
         NiaGradientBackground(Modifier.size(100.dp), content = {})
     }
 }
