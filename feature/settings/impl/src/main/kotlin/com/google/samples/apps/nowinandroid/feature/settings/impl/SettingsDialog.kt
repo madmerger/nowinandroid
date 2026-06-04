@@ -65,6 +65,8 @@ import com.google.samples.apps.nowinandroid.core.model.data.DarkThemeConfig.LIGH
 import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand
 import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand.ANDROID
 import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand.DEFAULT
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand.OCEAN
+import com.google.samples.apps.nowinandroid.core.model.data.ThemeBrand.SUNSET
 import com.google.samples.apps.nowinandroid.core.ui.TrackScreenViewEvent
 import com.google.samples.apps.nowinandroid.feature.settings.impl.R.string
 import com.google.samples.apps.nowinandroid.feature.settings.impl.SettingsUiState.Loading
@@ -174,6 +176,16 @@ private fun ColumnScope.SettingsPanel(
             text = stringResource(string.feature_settings_impl_brand_android),
             selected = settings.brand == ANDROID,
             onClick = { onChangeThemeBrand(ANDROID) },
+        )
+        SettingsDialogThemeChooserRow(
+            text = stringResource(string.feature_settings_impl_brand_ocean),
+            selected = settings.brand == OCEAN,
+            onClick = { onChangeThemeBrand(OCEAN) },
+        )
+        SettingsDialogThemeChooserRow(
+            text = stringResource(string.feature_settings_impl_brand_sunset),
+            selected = settings.brand == SUNSET,
+            onClick = { onChangeThemeBrand(SUNSET) },
         )
     }
     AnimatedVisibility(visible = settings.brand == DEFAULT && supportDynamicColor) {

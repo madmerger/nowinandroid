@@ -26,6 +26,8 @@
     <string name="feature_settings_impl_theme">Theme</string>
     <string name="feature_settings_impl_brand_default">Default</string>
     <string name="feature_settings_impl_brand_android">Android</string>
+    <string name="feature_settings_impl_brand_ocean">Ocean</string>
+    <string name="feature_settings_impl_brand_sunset">Sunset</string>
     <string name="feature_settings_impl_dark_mode_preference">Dark mode preference</string>
     <string name="feature_settings_impl_dark_mode_config_system_default">System default</string>
     <string name="feature_settings_impl_dark_mode_config_light">Light</string>

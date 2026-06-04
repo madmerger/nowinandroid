@@ -42,6 +42,8 @@ class NiaPreferencesDataSource @Inject constructor(
                     ThemeBrandProto.THEME_BRAND_DEFAULT,
                     -> ThemeBrand.DEFAULT
                     ThemeBrandProto.THEME_BRAND_ANDROID -> ThemeBrand.ANDROID
+                    ThemeBrandProto.THEME_BRAND_OCEAN -> ThemeBrand.OCEAN
+                    ThemeBrandProto.THEME_BRAND_SUNSET -> ThemeBrand.SUNSET
                 },
                 darkThemeConfig = when (it.darkThemeConfig) {
                     null,
@@ -96,6 +98,8 @@ class NiaPreferencesDataSource @Inject constructor(
                 this.themeBrand = when (themeBrand) {
                     ThemeBrand.DEFAULT -> ThemeBrandProto.THEME_BRAND_DEFAULT
                     ThemeBrand.ANDROID -> ThemeBrandProto.THEME_BRAND_ANDROID
+                    ThemeBrand.OCEAN -> ThemeBrandProto.THEME_BRAND_OCEAN
+                    ThemeBrand.SUNSET -> ThemeBrandProto.THEME_BRAND_SUNSET
                 }
             }
         }

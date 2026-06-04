@@ -37,6 +37,8 @@ dependencies {
     api(libs.androidx.compose.runtime)
     api(libs.androidx.compose.ui.util)
 
+    api(projects.core.model)
+
     implementation(libs.coil.kt.compose)
 
     testImplementation(libs.androidx.compose.ui.test)

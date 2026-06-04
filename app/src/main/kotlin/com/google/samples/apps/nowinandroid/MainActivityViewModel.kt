@@ -53,7 +53,11 @@ sealed interface MainActivityUiState {
         override val shouldUseAndroidTheme: Boolean = when (userData.themeBrand) {
             ThemeBrand.DEFAULT -> false
             ThemeBrand.ANDROID -> true
+            ThemeBrand.OCEAN -> false
+            ThemeBrand.SUNSET -> false
         }
+
+        override val themeBrand: ThemeBrand = userData.themeBrand
 
         override fun shouldUseDarkTheme(isSystemDarkTheme: Boolean) =
             when (userData.darkThemeConfig) {
@@ -77,6 +81,11 @@ sealed interface MainActivityUiState {
      * Returns `true` if the Android theme should be used.
      */
     val shouldUseAndroidTheme: Boolean get() = false
+
+    /**
+     * The theme brand to use.
+     */
+    val themeBrand: ThemeBrand get() = ThemeBrand.DEFAULT
 
     /**
      * Returns `true` if dark theme should be used.
